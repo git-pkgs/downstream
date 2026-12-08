@@ -7,7 +7,7 @@ require (
 	github.com/git-pkgs/brief v0.16.0
 	github.com/git-pkgs/dependents v0.2.0
 	github.com/git-pkgs/managers v0.14.0
-	github.com/git-pkgs/manifests v0.14.0
+	github.com/git-pkgs/manifests v0.15.0
 	github.com/spf13/cobra v1.10.2
 )
 
@@ -23,7 +23,7 @@ require (
 	github.com/git-pkgs/enrichment v0.7.5 // indirect
 	github.com/git-pkgs/licenses v0.10.1-0.20261107154534-00c5bf03ade8 // indirect
 	github.com/git-pkgs/magic v0.6.0 // indirect
-	github.com/git-pkgs/pom v0.1.8 // indirect
+	github.com/git-pkgs/pom v0.1.9 // indirect
 	github.com/git-pkgs/purl v0.2.1 // indirect
 	github.com/git-pkgs/registries v0.13.2 // indirect
 	github.com/git-pkgs/roles v0.1.3 // indirect
