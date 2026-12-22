@@ -7,14 +7,14 @@ require (
 	github.com/git-pkgs/brief v0.16.0
 	github.com/git-pkgs/dependents v0.2.0
 	github.com/git-pkgs/managers v0.14.0
-	github.com/git-pkgs/manifests v0.15.0
+	github.com/git-pkgs/manifests v0.16.0
 	github.com/spf13/cobra v1.10.2
 )
 
 require (
 	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect
-	github.com/bazelbuild/buildtools v0.0.0-20260904073137-eaa4d125b423 // indirect
-	github.com/bmatcuk/doublestar/v4 v4.10.4 // indirect
+	github.com/bazel-contrib/buildtools/v10 v10.2.0 // indirect
+	github.com/bmatcuk/doublestar/v4 v4.10.7 // indirect
 	github.com/ecosyste-ms/ecosystems-go v0.5.0 // indirect
 	github.com/git-pkgs/bibtex v0.1.0 // indirect
 	github.com/git-pkgs/citation v0.1.0 // indirect
@@ -24,7 +24,7 @@ require (
 	github.com/git-pkgs/licenses v0.10.1-0.20261107154534-00c5bf03ade8 // indirect
 	github.com/git-pkgs/magic v0.6.0 // indirect
 	github.com/git-pkgs/pom v0.1.9 // indirect
-	github.com/git-pkgs/purl v0.2.1 // indirect
+	github.com/git-pkgs/purl v0.3.0 // indirect
 	github.com/git-pkgs/registries v0.13.2 // indirect
 	github.com/git-pkgs/roles v0.1.3 // indirect
 	github.com/git-pkgs/spdx v0.3.6 // indirect
