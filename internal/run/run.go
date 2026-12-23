@@ -301,7 +301,12 @@ func resolveTestCommand(ctx context.Context, dir, manager string, opts Options) 
 		return opts.TestCmd, 0
 	}
 
-	detected, fromProject := briefDetect(dir)
+	detectDir := dir
+	if isLocalPath(opts.Dependent) {
+		// The copy lacks the Git index needed to distinguish tracked files from ignored ones.
+		detectDir = opts.Dependent
+	}
+	detected, fromProject := briefDetect(detectDir)
 	if detected != "" {
 		logf(opts, "brief detected test command %q (project-script=%v)", detected, fromProject)
 	}
