@@ -4,7 +4,7 @@ project_name: downstream
 
 before:
   hooks:
-    - go mod tidy
+    - go mod tidy -diff
 
 builds:
   - main: .
