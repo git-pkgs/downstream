@@ -282,6 +282,17 @@ func install(ctx context.Context, mgr managers.Manager, opts Options, stage stri
 	}
 }
 
+func detectTestCommand(dependent, dir string) (string, bool) {
+	if isLocalPath(dependent) {
+		// Only the checkout has the index for tracked files matching ignore rules.
+		if cmd, project := briefDetect(dependent); project {
+			return cmd, true
+		}
+	}
+	// The copy can contain scripts dereferenced from outside the checkout.
+	return briefDetect(dir)
+}
+
 // resolveTestCommand decides what to run for both baseline and
 // patched. Precedence:
 //
@@ -301,12 +312,7 @@ func resolveTestCommand(ctx context.Context, dir, manager string, opts Options) 
 		return opts.TestCmd, 0
 	}
 
-	detectDir := dir
-	if isLocalPath(opts.Dependent) {
-		// The copy lacks the Git index needed to distinguish tracked files from ignored ones.
-		detectDir = opts.Dependent
-	}
-	detected, fromProject := briefDetect(detectDir)
+	detected, fromProject := detectTestCommand(opts.Dependent, dir)
 	if detected != "" {
 		logf(opts, "brief detected test command %q (project-script=%v)", detected, fromProject)
 	}

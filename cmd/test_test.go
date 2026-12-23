@@ -70,13 +70,7 @@ func TestTestRequiresUpstreamSource(t *testing.T) {
 }
 
 func TestLocalDependentTrackedMakefile(t *testing.T) {
-	if _, err := exec.LookPath("make"); err != nil {
-		t.Skip("make not on PATH")
-	}
-	dep, work := t.TempDir(), t.TempDir()
-	upstream := filepath.Join(work, "upstream")
-	mustWriteFile(t, filepath.Join(upstream, "go.mod"), "module example.test/upstream\n\ngo 1.22\n")
-	mustWriteFile(t, filepath.Join(dep, "go.mod"), "module example.test/dep\n\ngo 1.22\n")
+	dep := t.TempDir()
 	mustWriteFile(t, filepath.Join(dep, ".gitignore"), "Makefile\n")
 	mustWriteFile(t, filepath.Join(dep, "Makefile"), "test:\n\t@echo ran >> runs\n")
 	for _, args := range [][]string{{"init"}, {"add", "-f", "Makefile"}} {
@@ -87,6 +81,31 @@ func TestLocalDependentTrackedMakefile(t *testing.T) {
 		}
 	}
 
+	checkLocalMakefile(t, dep)
+}
+
+func TestLocalDependentSymlinkedMakefile(t *testing.T) {
+	root := t.TempDir()
+	dep := filepath.Join(root, "dep")
+	if err := os.Mkdir(dep, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	mustWriteFile(t, filepath.Join(root, "shared", "Makefile"), "test:\n\t@echo ran >> runs\n")
+	if err := os.Symlink("../shared/Makefile", filepath.Join(dep, "Makefile")); err != nil {
+		t.Fatal(err)
+	}
+	checkLocalMakefile(t, dep)
+}
+
+func checkLocalMakefile(t *testing.T, dep string) {
+	t.Helper()
+	if _, err := exec.LookPath("make"); err != nil {
+		t.Skip("make not on PATH")
+	}
+	work := t.TempDir()
+	upstream := filepath.Join(work, "upstream")
+	mustWriteFile(t, filepath.Join(upstream, "go.mod"), "module example.test/upstream\n\ngo 1.22\n")
+	mustWriteFile(t, filepath.Join(dep, "go.mod"), "module example.test/dep\n\ngo 1.22\n")
 	out, err := runCmd(t, "test", "--upstream", "example.test/upstream",
 		"--upstream-path", upstream, "--dependent", dep, "--workdir", work)
 	if err != nil {
